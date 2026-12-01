@@ -1,19 +1,16 @@
-import { Link } from "react-router-dom";
-// import { home_banner_bg } from "../assets";
-import { sliderDataForCancerMonth, survivorsData } from "../data/data";
-import { staggerContainer } from "../utils/motion";
-import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { FaHeart } from "react-icons/fa";
+import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
+import { Link } from "react-router-dom";
+import { Reveal, SectionHeading } from "../components";
+import { sliderDataForCancerMonth, survivorsData } from "../data/data";
 
-const CancerSurvivorDetail = () => {
-  // Slider
-  const sliderBtn =
-    "absolute bottom-[50%] text-center rounded-full p-2 border-none bg-[rgba(255,255,255,0.3)] hover:bg-[rgba(255,255,255,0.5)] shadow-md";
+const sliderBtn =
+  "absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-ink shadow-soft backdrop-blur transition hover:bg-white";
 
+const CancerSurvivors = () => {
   const slide = sliderDataForCancerMonth;
   const [index, setIndex] = useState(0);
-  console.log(slide);
 
   const prevSlide = (e) => {
     e.preventDefault();
@@ -41,158 +38,142 @@ const CancerSurvivorDetail = () => {
 
   return (
     <div>
-      {/* Hero Section 1 */}
-      {/* <div className="w-full min-h-[400px] relative lg:min-h-[600px]">
-        <img
-          src={home_banner_bg}
-          alt=""
-          className="absolute left-0 right-0 bottom-0 w-full h-full object-cover"
-        />
-        <div className="absolute left-0 right-0 bottom-0 w-full h-full bg-gradient-to-r from-[rgba(0,0,0,0.4)] to-[rgba(0,0,0,0.5)]"></div>
-        <div className="container mx-auto absolute left-0 right-0 bottom-0 w-full h-full z-10 flex items-center justify-center">
-          <div className="font-poppins text-white">
-            <h2 className="text-5xl font-bold relative lg:text-8xl">
-              <span className="relative before:absolute before:w-full before:h-[15px] before:left-0 before:right-0 before:bottom-2 before:bg-blue-600 before:-z-10 lg:before:w-3/4 lg:before:h-[25px] lg:before:bottom-5">
-                Cancer Survivors Month
-              </span>
-            </h2>
-          </div>
-        </div>
-      </div> */}
-
-      {/* Hero Section */}
-      <div className="section-center w-full min-h-[400px] flex items-center justify-center overflow-hidden relative lg:min-h-[600px]">
+      {/* Slider hero */}
+      <section className="relative h-[380px] w-full overflow-hidden bg-ink md:h-[480px] lg:h-[600px]">
         {slide.map((data, personIndex) => {
           const { id, image } = data;
 
-          let position = "nextSlide transform -translate-x-[100%]";
+          let position = "-translate-x-full opacity-0";
           if (personIndex === index) {
-            position = "activeSlide opacity-100 transform translate-x-0";
+            position = "translate-x-0 opacity-100";
           }
           if (
             personIndex === index - 1 ||
             (index === 0 && personIndex === slide.length - 1)
           ) {
-            position = "lastSlide transform translate-x-[100%]";
+            position = "translate-x-full opacity-0";
           }
 
           return (
             <article
-              className={
-                position +
-                " absolute top-0 left-0 w-full h-full duration-500 p-[2rem] text-center opacity-0"
-              }
+              className={`${position} absolute inset-0 transition duration-700`}
               key={id}
             >
-              <img
-                src={image}
-                alt=""
-                className="absolute left-0 right-0 bottom-0 w-full h-full object-cover"
-              />
-              <div className="absolute left-0 right-0 bottom-0 w-full h-full bg-gradient-to-r from-[rgba(0,0,0,0.4)] to-[rgba(0,0,0,0.5)]"></div>
-              <div className="container mx-auto absolute left-0 right-0 bottom-0 w-full h-full z-10 flex items-center justify-center">
-                {/* Content */}
-              </div>
+              <img src={image} alt="" className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
             </article>
           );
         })}
 
-        <button className={sliderBtn + " left-[5%]"} onClick={prevSlide}>
-          <FaArrowLeft className="text-gray-800 text-xl lg:text-3xl" />
+        <button
+          className={`${sliderBtn} left-4 md:left-8`}
+          onClick={prevSlide}
+          aria-label="Previous slide"
+        >
+          <HiArrowLeft size={20} />
         </button>
-        <button className={sliderBtn + " right-[5%]"} onClick={nextSlide}>
-          <FaArrowRight className="text-gray-800 text-xl lg:text-3xl" />
+        <button
+          className={`${sliderBtn} right-4 md:right-8`}
+          onClick={nextSlide}
+          aria-label="Next slide"
+        >
+          <HiArrowRight size={20} />
         </button>
-      </div>
 
-      {/* Requested Changes */}
-      <div className=" mt-[1rem] pb-5">
-        <div className="container mx-auto max-w-5xl">
-          <h2 className="mt-5 mb-3 text-lg lg:text-2xl text-center font-semibold text-gray-600 max-w-lg mx-auto">
-            <span className="text-purple-600">
-              Celebrate National Cancer Survivors
-            </span>{" "}
-            <span className="font-bold">Month with us</span> this June in Ghana!
-          </h2>
-
-          <p className="text-md lg:text-xl mt-5 text-start md:text-center">
-            Join us in honoring those who have triumphed over cancer and
-            supporting those still fighting. Our planned activities for
-            Ghana&apos;s inaugural Cancer Survivors Month includes a health
-            walk, cancer awareness talk in secondary schools, a Zoom session
-            where survivors share their stories, free health screening, and a
-            GALA.
-          </p>
-          <p className="text-md lg:text-xl mt-3 text-start md:text-center">
-            Your financial support will help us introduce and sustain this
-            important initiative, educating the nation on cancer prevention,
-            management, and survivorship.
-          </p>
-          <p className="text-md lg:text-xl mt-7 mb-10 text-center">
-            <Link
-              to={"/support"}
-              className="inline-block border-2 border-purple-600 rounded-md px-5 py-2"
-            >
-              Click here to donate
-            </Link>
-          </p>
+        <div className="absolute inset-x-0 bottom-5 z-10 flex justify-center gap-2">
+          {slide.map((s, i) => (
+            <button
+              key={s.id}
+              onClick={() => setIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className={`h-2 rounded-full transition-all ${
+                i === index ? "w-8 bg-white" : "w-2 bg-white/50 hover:bg-white/80"
+              }`}
+            />
+          ))}
         </div>
-      </div>
+      </section>
 
-      <div className="mt-[3rem] py-5">
-        <div className="container mx-auto">
-          <h2 className="text-xl text-center">Recent Reports</h2>
-          <h2 className="text-3xl relative lg:text-6xl text-center">
-            Cancer{" "}
-            <span className="relative before:absolute before:w-full before:h-[10px] before:left-0 before:right-0 before:bottom-1 before:bg-blue-600 before:-z-10 lg:before:h-[20px] lg:before:w-3/4 lg:before:bottom-4">
-              Survivors
-            </span>{" "}
-            Month
-          </h2>
+      {/* Intro */}
+      <section className="section bg-sand-50">
+        <div className="container max-w-3xl text-center">
+          <Reveal>
+            <span className="eyebrow">June in Ghana</span>
+            <h1 className="heading-lg mt-4">
+              <em className="text-brand-600">
+                Celebrate National Cancer Survivors
+              </em>{" "}
+              Month with us this June in Ghana!
+            </h1>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 py-10"
-          >
-            {survivorsData.map((news) => (
-              <div
-                key={news.id}
-                className="w-full rounded-lg overflow-hidden shadow-md"
-              >
-                <Link to={`/survivor/${news.id}/${news.title}`}>
-                  <div className="max-h-[320px] relative overflow-hidden">
+            <p className="lead mt-6">
+              Join us in honoring those who have triumphed over cancer and
+              supporting those still fighting. Our planned activities for
+              Ghana&apos;s inaugural Cancer Survivors Month includes a health
+              walk, cancer awareness talk in secondary schools, a Zoom session
+              where survivors share their stories, free health screening, and a
+              GALA.
+            </p>
+            <p className="body-copy mt-4">
+              Your financial support will help us introduce and sustain this
+              important initiative, educating the nation on cancer prevention,
+              management, and survivorship.
+            </p>
+            <Link to="/support" className="btn-primary mt-10 px-7 py-3.5">
+              <FaHeart className="text-xs" /> Click here to donate
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Stories */}
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Recent Reports"
+            title={
+              <>
+                Cancer <em className="text-brand-600">Survivors</em> Month
+              </>
+            }
+            align="center"
+          />
+
+          <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {survivorsData.map((news, i) => (
+              <Reveal key={news.id} delay={(i % 3) * 0.08} className="h-full">
+                <Link
+                  to={`/survivor/${news.id}/${news.title}`}
+                  className="card card-hover group flex h-full flex-col overflow-hidden"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-sand-100">
                     <img
                       src={news.image}
                       alt={news.title}
-                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
-
-                  <div className="p-5 text-center">
-                    <h2 className="text-lg font-semibold my-2 uppercase">
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-xl font-semibold leading-snug line-clamp-2">
                       {news.title}
-                    </h2>
-                    <p className="text-gray-500">
+                    </h3>
+                    <p className="mt-3 flex-1 text-ink-soft line-clamp-3">
                       {news.message[0].substring(0, 140)}....
                     </p>
-                    <Link
-                      to={`/survivor/${news.id}/${news.title}`}
-                      className="bg-pink-500 text-white py-2 px-5 rounded-md mt-3 inline-block"
-                    >
-                      Read More
-                    </Link>
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
+                      Read more
+                      <HiArrowRight className="transition group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </Link>
-              </div>
+              </Reveal>
             ))}
-          </motion.div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
 
-export default CancerSurvivorDetail;
+export default CancerSurvivors;

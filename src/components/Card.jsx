@@ -1,27 +1,40 @@
-import { motion } from "framer-motion";
-import { fadeIn } from "../utils/motion";
-import { round } from "../assets";
 import PropTypes from "prop-types";
+import { HiArrowRight } from "react-icons/hi";
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 
-const Card = ({ title, subtitle, image, index }) => {
+const accents = [
+  "bg-brand-50 text-brand-700",
+  "bg-ocean-50 text-ocean-700",
+  "bg-sand-100 text-ink",
+  "bg-brand-50 text-brand-700",
+];
+
+/** Mission pillar card used on the home page. */
+const Card = ({ title, subtitle, image, index = 0 }) => {
   return (
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.4, 0.5)}
-      className={`bg-[#CAE4F7] w-full rounded-xl flex items-end justify-center p-6 relative`}
-    >
-      <div className="w-20 lg:w-28 h-20 lg:h-28 absolute rounded-full -top-12 shadow-xl drop-shadow-xl">
-        <img src={image} alt="" className="w-full h-full object-cover" />
-      </div>
-      <div className="pt-5">
-        <h2 className="text-gray-500 text-md lg:text-xl">{title}</h2>
-        <h1 className="text-lg lg:text-2xl font-medium">{subtitle}</h1>
-        <Link to={"/about"}>
-          <p className="text-pink-600 font-medium mt-2">More details...</p>
+    <Reveal delay={index * 0.08} className="h-full">
+      <div className="card card-hover group flex h-full flex-col p-7">
+        <div
+          className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
+            accents[index % accents.length]
+          }`}
+        >
+          <img src={image} alt="" className="h-8 w-8 object-contain" />
+        </div>
+        <h3 className="mt-6 font-display text-xl font-semibold capitalize">
+          {title.toLowerCase()}
+        </h3>
+        <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{subtitle}</p>
+        <Link
+          to="/about"
+          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700"
+        >
+          Learn more
+          <HiArrowRight className="transition group-hover:translate-x-1" />
         </Link>
       </div>
-      <img src={round} alt="" className="absolute right-8" />
-    </motion.div>
+    </Reveal>
   );
 };
 

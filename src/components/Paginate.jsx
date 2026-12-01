@@ -1,8 +1,6 @@
-import { useSearchParams } from "react-router-dom";
 import { PropTypes } from "prop-types";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-
-// const PAGE_SIZE = 3;
+import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
+import { useSearchParams } from "react-router-dom";
 
 const Paginate = ({ count, perPage }) => {
   const PAGE_SIZE = perPage || 4;
@@ -34,45 +32,43 @@ const Paginate = ({ count, perPage }) => {
     setSearchParams(searchParams);
   }
 
-  // const searchValue = searchParams.get("search");
-  // const search = !searchValue ? null : searchValue;
-
   if (pageCount <= 1) return null;
-  // if (search) return null;
 
   return (
-    <div className="w-full flex items-center justify-between p-5 mt-0 lg:mt-10">
-      <div className="hidden md:block text-2xl">
-        <small>
-          Showing <strong>{(currentPage - 1) * PAGE_SIZE + 1}</strong> to{" "}
-          <strong>
-            {currentPage === pageCount ? count : currentPage * PAGE_SIZE}
-          </strong>{" "}
-          out of <strong>{count}</strong> results
-        </small>
-      </div>
+    <nav
+      aria-label="Pagination"
+      className="flex w-full items-center justify-between gap-4 border-t border-ink/5 pt-8"
+    >
+      <p className="hidden text-sm text-ink-soft md:block">
+        Showing{" "}
+        <strong className="text-ink">{(currentPage - 1) * PAGE_SIZE + 1}</strong>{" "}
+        to{" "}
+        <strong className="text-ink">
+          {currentPage === pageCount ? count : currentPage * PAGE_SIZE}
+        </strong>{" "}
+        out of <strong className="text-ink">{count}</strong> results
+      </p>
 
-      <div className="w-full md:w-fit flex items-center justify-between md:justify-normal gap-4">
+      <div className="flex w-full items-center justify-between gap-3 md:w-fit md:justify-normal">
         <button
-          className={`${
-            currentPage === 1 ? "bg-pink-100" : "bg-pink-600 text-white"
-          } py-3 px-5 rounded-lg font-medium flex items-center gap-2`}
+          className="btn-outline px-5 py-2.5"
           onClick={prevPage}
           disabled={currentPage === 1}
         >
-          <FaArrowLeft /> Prev
+          <HiArrowLeft /> Prev
         </button>
+        <span className="text-sm font-medium text-ink-soft md:hidden">
+          {currentPage} / {pageCount}
+        </span>
         <button
-          className={`${
-            currentPage === pageCount ? "bg-pink-100" : "bg-pink-600 text-white"
-          }  py-3 px-5 rounded-lg font-medium flex items-center gap-2`}
+          className="btn-primary px-5 py-2.5"
           onClick={nextPage}
           disabled={currentPage === pageCount}
         >
-          Next <FaArrowRight />
+          Next <HiArrowRight />
         </button>
       </div>
-    </div>
+    </nav>
   );
 };
 

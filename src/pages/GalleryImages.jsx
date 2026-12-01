@@ -1,4 +1,5 @@
-import { useParams } from "react-router-dom";
+import { HiArrowLeft } from "react-icons/hi";
+import { Link, useParams } from "react-router-dom";
 import LightboxImages from "../components/LightboxImages";
 import { galleryData } from "../data/data";
 
@@ -10,20 +11,22 @@ const GalleryImages = () => {
   const { gallery } = galleryArr;
 
   return (
-    <div className="container mx-auto mt-10">
-      <div className="w-full h-full flex flex-col md:flex-row md:flex-wrap">
+    <div className="pb-20">
+      <header className="bg-sand-50">
+        <div className="container pb-10 pt-12 md:pt-16">
+          <Link
+            to="/gallery"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft transition hover:text-brand-700"
+          >
+            <HiArrowLeft /> Back to gallery
+          </Link>
+          <span className="eyebrow mt-8 flex">Gallery</span>
+          <h1 className="heading-lg mt-4 max-w-3xl">{gallery_title}</h1>
+        </div>
+      </header>
+
+      <div className="container mt-10">
         <LightboxImages images={gallery} />
-        {/* {gallery.map((gal) => (
-          <div className="w-full md:w-1/2 lg:w-1/4 h-[320px] p-5">
-            <Link to={gal} target="_blank">
-              <img
-                src={gal}
-                alt={title}
-                className="w-full h-full object-cover rounded-lg cursor-pointer hover:transform hover:scale-105 transition-all duration-300"
-              />
-            </Link>
-          </div>
-        ))} */}
       </div>
     </div>
   );

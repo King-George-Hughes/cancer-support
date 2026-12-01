@@ -1,13 +1,44 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
+import { FaHeart, FaRegCopy } from "react-icons/fa";
+import { HiArrowRight } from "react-icons/hi";
 import { home_banner_bg, master_card, paypal, skrill, visa } from "../assets";
-// const currentUrl = window.location.href;
+import { PageHero, Reveal } from "../components";
+
+const PAYPAL_URL = "https://www.paypal.com/biz/fund?id=B7HXR6LVB49V8";
+
+const waysToGive = [
+  { name: "Zelle", value: "Csnetworkgh@gmail.com" },
+  { name: "Cash App", value: "$CSNF" },
+  { name: "Venmo", value: "Csnetworkgh@gmail.com" },
+  {
+    name: "Mobile Money (Ghana)",
+    value: "0530462998",
+    note: "Account Name: CANCER SUPPORT NETWORK FOUNDATION LBG",
+  },
+];
+
+const cardLogos = [
+  { src: visa, alt: "Visa" },
+  { src: skrill, alt: "Skrill" },
+  { src: master_card, alt: "Mastercard" },
+  { src: paypal, alt: "PayPal" },
+];
+
+const copyToClipboard = async (label, value) => {
+  try {
+    await navigator.clipboard.writeText(value);
+    toast.success(`${label} details copied`);
+  } catch {
+    toast.error("Couldn't copy. Please copy it manually.");
+  }
+};
 
 const GivingTuesdayPage = () => {
   const currentUrl = "https://cancersupportnf.org/giving-tuesday";
   const pageTitle = "Giving Tuesday | Cancer Support Network Foundation";
   const pageDescription =
-    "Giving Tuesday! Show your compassion and commitment by supporting the Cancer Support Network Foundation this Giving Tuesday. This global day of giving presents a meaningful opportunity to stand with cancer patients and their families during their most difficult moments.";
+    "This Giving Tuesday, the Cancer Support Network Foundation (CSNF) is appealing to your kindness and generosity to help us continue our mission of supporting cancer patients and survivors. Give hope, give support, make a difference.";
 
   return (
     <div>
@@ -37,141 +68,167 @@ const GivingTuesdayPage = () => {
         />
       </Helmet>
 
-      {/* Hero Section 1 */}
-      <div className="w-full min-h-[350px] relative lg:min-h-[500px]">
-        <img
-          src={home_banner_bg}
-          alt=""
-          className="absolute left-0 right-0 bottom-0 w-full h-full object-cover"
-        />
-      </div>
-
-      {/* Hero Section 2 */}
-      <div className="w-full bg-pink-50 py-8 text-start md:text-center">
-        <div className="container max-w-2xl mx-auto">
-          <h2 className="text-3xl relative lg:text-5xl font-semibold">
-            Giving{" "}
-            <span className="relative before:absolute before:w-full before:h-[10px] before:left-0 before:right-0 before:bottom-1 before:bg-blue-600 before:-z-10 lg:before:h-[20px] lg:before:w-3/4 lg:before:bottom-4 z-10">
-              Tuesday
-            </span>
-          </h2>
-
-          <p className="text-lg md:text-xl mt-3 lg:mt-5">
-            Show your compassion and commitment by supporting the Cancer Support
-            Network Foundation this Giving Tuesday.
-          </p>
+      <PageHero
+        eyebrow="#GivingTuesday"
+        title={
+          <>
+            Giving <span className="italic text-brand-300">Tuesday</span>
+          </>
+        }
+        subtitle="💜 Give Hope, Give Support, Make a Difference! 💜"
+        image={home_banner_bg}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <a href="#ways-to-give" className="btn-primary px-7 py-3.5">
+            <FaHeart className="text-xs" /> Ways to give
+          </a>
+          <a
+            href={PAYPAL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-ghost-light px-7 py-3.5"
+          >
+            Donate with PayPal
+          </a>
         </div>
-      </div>
+      </PageHero>
 
-      <div className="w-full py-7 text-start md:text-justify">
-        <div className="container max-w-2xl mx-auto">
-          <p className="text-lg md:text-xl mt-2 lg:mt-4">
-            This global day of giving presents a meaningful opportunity to stand
-            with cancer patients and their families during their most difficult
-            moments.
-          </p>
-
-          <p className="text-lg md:text-xl lg:text-2xl mt-8 lg:mt-8 font-bold">
-            Will you join us in raising $20,000 to support our mission?
-          </p>
-
-          <p className="text-lg md:text-xl mt-4 lg:mt-6">
-            Through your generosity, we are able to provide critical
-            assistance—lifesaving medical support, emotional counseling,
-            nutrition aid, transportation for treatment, and financial relief
-            for those battling cancer.
-          </p>
-
-          <p className="text-lg md:text-xl mt-4 lg:mt-6">
-            Your support also helps us expand awareness programs, early
-            screening initiatives, and community outreach, ensuring that more
-            lives are touched, supported, and empowered across the country.
-          </p>
-
-          <p className="text-lg md:text-xl mt-8 lg:mt-8 font-bold">
-            Help us reach our $20,000 goal by giving as generously as you can.
-            Together, we can bring hope, comfort, and strength to those fighting
-            cancer this holiday season.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-[1rem] pb-5">
-        <div className="container max-w-2xl mx-auto">
-          <p className="text-lg md:text-x pl-2 pb-2 font-light md:font-normal">
-            Complete your donation below:.
-          </p>
-          <div className="shadow-lg p-5 lg:p-10 mb-5 rounded-md border-2">
-            <h2 className="text-pink-600 text-xl lg:text-3xl font-medium">
-              We accept these payments
-            </h2>
-            <div className="flex items-center gap-2 lg:gap-5 mt-5">
-              <img
-                className="w-[65px] md:w-[100px] lg:w-fit"
-                src={visa}
-                alt="visa"
-              />
-              <img
-                className="w-[65px] md:w-[100px] lg:w-fit"
-                src={skrill}
-                alt="skrill"
-              />
-              <img
-                className="w-[65px] md:w-[100px] lg:w-fit"
-                src={master_card}
-                alt="mater-card"
-              />
-              <img
-                className="w-[65px] md:w-[100px] lg:w-fit"
-                src={paypal}
-                alt="paypl"
-              />
+      {/* Appeal */}
+      <section className="section">
+        <div className="container grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <span className="eyebrow">Our appeal</span>
+            <div className="mt-6 space-y-6 text-lg leading-relaxed text-ink-soft md:text-xl">
+              <p>
+                This Giving Tuesday, the Cancer Support Network Foundation (CSNF)
+                is appealing to your kindness and generosity to help us continue
+                our mission of supporting cancer patients and survivors.
+              </p>
+              <p>
+                For someone battling cancer, a little help can make a tremendous
+                difference. Your generosity can help provide access to
+                treatment, medications, essential care, and support for
+                individuals navigating the difficult journey of cancer.
+              </p>
+              <p>
+                Every donation, no matter the amount, brings hope, eases a
+                burden, and reminds someone that they are not alone in this
+                fight.
+              </p>
             </div>
-            <Link
-              to={"https://www.paypal.com/biz/fund?id=B7HXR6LVB49V8"}
-              target="_blank"
-              className="block w-52 lg:w-72 text-center text-md lg:text-2xl p-3 bg-pink-600 mt-8 rounded-lg text-white"
-            >
-              Donate Paypal Here
-            </Link>
-          </div>
-          <div className="pb-5 rounded-b-lg flex items-center flex-col gap-10 lg:flex-row">
-            <div className="w-full lg:w-1/3">
-              <div className="w-full">
-                <h2 className="text-pink-600 text-xl lg:text-3xl font-medium mt-5">
-                  Access Bank
-                </h2>
-                <ul className="list-disc ml-10">
-                  <li className="text-gray-500 text-md lg:text-lg my-1">
-                    Name: Cancer Support Network Foundation
-                  </li>
-                  <li className="text-gray-500 text-md lg:text-lg my-1">
-                    USD Account: 0071015809691
-                  </li>
-                </ul>
+          </Reveal>
 
-                <h2 className="text-pink-600 text-xl lg:text-3xl font-medium mt-5 lg:mt-5">
-                  Zelle
-                </h2>
-                <ul className="list-disc ml-10">
-                  <li className="text-gray-500 text-md lg:text-lg my-1">
-                    Csnetworkgh@gmail.com
-                  </li>
-                </ul>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <div className="rounded-4xl bg-brand-50 p-8 md:p-10">
+              <p className="font-display text-2xl font-semibold leading-snug text-brand-900 md:text-3xl">
+                Today, we invite you to partner with us. Give generously. Share
+                this appeal. Help us make a difference, one life at a time.
+              </p>
+              <p className="mt-6 text-lg text-brand-800">
+                💜 Kindly donate to support the Cancer Support Network
+                Foundation.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-                <h2 className="text-pink-600 text-xl lg:text-3xl font-medium mt-5 lg:mt-5">
-                  Cash App
-                </h2>
-                <ul className="list-disc ml-10">
-                  <li className="text-gray-500 text-md lg:text-lg my-1">
-                    CSNF
-                  </li>
-                </ul>
+      {/* Ways to give */}
+      <section id="ways-to-give" className="section scroll-mt-20 bg-sand-50">
+        <div className="container">
+          <Reveal>
+            <span className="eyebrow">Ways to give</span>
+            <h2 className="heading-lg mt-3">Complete your donation</h2>
+          </Reveal>
+
+          {/* PayPal / cards */}
+          <Reveal delay={0.05}>
+            <div className="card mt-10 flex flex-col gap-8 p-6 md:flex-row md:items-center md:justify-between md:p-10">
+              <div>
+                <h3 className="font-display text-2xl font-semibold">
+                  We accept these payments
+                </h3>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {cardLogos.map((logo) => (
+                    <div
+                      key={logo.alt}
+                      className="flex h-12 w-20 items-center justify-center rounded-xl border border-ink/10 bg-white p-2"
+                    >
+                      <img
+                        src={logo.src}
+                        alt={logo.alt}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
+              <a
+                href={PAYPAL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary px-8 py-4 text-base md:text-lg"
+              >
+                Donate Paypal Here <HiArrowRight />
+              </a>
             </div>
+          </Reveal>
+
+          {/* Other methods */}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {waysToGive.map((method, index) => (
+              <Reveal key={method.name} delay={0.05 * (index + 1)} className="h-full">
+                <div className="card flex h-full flex-col p-6 md:p-8">
+                  <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-600">
+                    {method.name}
+                  </p>
+                  <p className="mt-3 break-all font-display text-2xl font-semibold text-ink">
+                    {method.value}
+                  </p>
+                  {method.note && (
+                    <p className="mt-2 text-sm text-ink-soft">{method.note}</p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(method.name, method.value)}
+                    className="btn-outline mt-6 self-start px-4 py-2 text-sm md:text-sm"
+                  >
+                    <FaRegCopy /> Copy
+                  </button>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Closing */}
+      <section className="section">
+        <Reveal className="container max-w-3xl text-center">
+          <p className="lead">
+            Together, we can bring hope, restore dignity, and make the cancer
+            journey a little less difficult for those who need us.
+          </p>
+          <p className="heading-md mt-6">
+            Your kindness can make a difference. Give today. Give hope. Save
+            lives. 💜
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
+            {[
+              "#GivingTuesday",
+              "#CSNF",
+              "#CancerSupportNetworkFoundation",
+              "#GiveHope",
+              "#SupportCancerPatients",
+              "#TogetherWeCan",
+            ].map((tag) => (
+              <span key={tag} className="chip">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+      </section>
     </div>
   );
 };

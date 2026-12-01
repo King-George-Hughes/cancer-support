@@ -4,7 +4,7 @@ import AdminLayout from "../../layouts/AdminLayout";
 const CreateEventPage = () => {
   return (
     <AdminLayout>
-      <div className="w-full container mx-auto">
+      <div className="mx-auto w-full max-w-3xl">
         <EventForm />
       </div>
     </AdminLayout>

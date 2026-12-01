@@ -8,6 +8,10 @@ import Footer from "./Footer";
 import WhatsApp from "./WhatsApp";
 import Faq from "./Faq";
 import Layout from "./Layout";
+import PageHero from "./PageHero";
+import SectionHeading from "./SectionHeading";
+import Reveal from "./Reveal";
+import MediaThumb from "./MediaThumb";
 
 export {
   NavBar,
@@ -20,4 +24,8 @@ export {
   WhatsApp,
   Faq,
   Layout,
+  PageHero,
+  SectionHeading,
+  Reveal,
+  MediaThumb,
 };

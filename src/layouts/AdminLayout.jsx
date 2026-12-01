@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import PropTypes from "prop-types";
 import Spinner from "../components/Spinner";
 import { useUser } from "../hooks/auth-hook";
 import { useStateContext } from "../providers/ContextProvider";
@@ -20,12 +21,14 @@ const AdminLayout = ({ children }) => {
   if (isLoading) return <Spinner />;
 
   return (
-    <div>
-      <div className="w-full pt-10 px-4 sm:px-6 md:px-8 lg:ps-72 bg-gray-50 min-h-screen">
-        <Suspense fallback={<Spinner />}>{children}</Suspense>
-      </div>
+    <div className="min-h-screen bg-sand-50 px-4 py-12 sm:px-6 md:py-16">
+      <Suspense fallback={<Spinner />}>{children}</Suspense>
     </div>
   );
+};
+
+AdminLayout.propTypes = {
+  children: PropTypes.node,
 };
 
 export default AdminLayout;

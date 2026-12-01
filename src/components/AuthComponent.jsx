@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Spinner from "../components/Spinner";
 import { useUser } from "../hooks/auth-hook";
 import { useStateContext } from "../providers/ContextProvider";
@@ -13,9 +14,14 @@ const AuthComponent = ({ children }) => {
 
   if (!token) return;
 
-  if (isLoading) return <Spinner />;
+  // Inline spinner: this wrapper sits inside cards and toolbars
+  if (isLoading) return <Spinner size="sm" color="text-brand-600" />;
 
   return <>{children}</>;
+};
+
+AuthComponent.propTypes = {
+  children: PropTypes.node,
 };
 
 export default AuthComponent;

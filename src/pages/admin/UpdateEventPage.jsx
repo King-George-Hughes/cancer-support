@@ -8,7 +8,7 @@ const UpdateEventPage = () => {
 
   return (
     <AdminLayout>
-      <div className="w-full container mx-auto">
+      <div className="mx-auto w-full max-w-3xl">
         {isShowingEvent ? <Spinner /> : <EventForm event={showEvent} />}
       </div>
     </AdminLayout>

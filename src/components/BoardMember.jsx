@@ -1,29 +1,26 @@
-import { motion } from "framer-motion";
-import { fadeIn } from "../utils/motion";
 import PropTypes from "prop-types";
+import Reveal from "./Reveal";
 
-const BoardMember = ({ image, name, position, index }) => {
+const BoardMember = ({ image, name, position, index = 0 }) => {
   return (
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.4, 0.5)}
-      className="card_2 w-full rounded-xl bg-white shadow-lg flex-1 pb-5 group"
-    >
-      <div className="w-full h-[290px] lg:h-[300px] relative overflow-hidden">
-        <img
-          src={image}
-          alt=""
-          className="absolute left-0 right-0 bottom-0 w-full h-full object-cover rounded-t-lg hover:transform hover:scale-105 duration-500"
-        />
+    <Reveal delay={(index % 4) * 0.08} className="h-full">
+      <div className="card card-hover group h-full overflow-hidden">
+        <div className="aspect-[4/5] overflow-hidden bg-sand-100">
+          <img
+            src={image}
+            alt={name}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div className="p-6 text-center">
+          <h3 className="font-display text-xl font-semibold leading-snug">
+            {name}
+          </h3>
+          <p className="mt-1.5 text-sm font-medium text-brand-700">{position}</p>
+        </div>
       </div>
-      <div className="p-4 text-center">
-        <h2 className="font-medium text-lg lg:text-2xl max-w-sm py-3">
-          {name}
-        </h2>
-        <h2 className="my-3  pb-2 text-gray-500 text-md lg:text-lg">
-          {position}
-        </h2>
-      </div>
-    </motion.div>
+    </Reveal>
   );
 };
 

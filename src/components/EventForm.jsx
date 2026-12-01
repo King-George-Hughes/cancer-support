@@ -107,81 +107,95 @@ const EventForm = ({ event = {} }) => {
   };
 
   return (
-    <div className="pb-20 pt-14 lg:pt-18">
-      <h2 className="font-bold text-2xl mb-3">
-        {isEditSession ? "Update Event" : "Add an Event"}
-      </h2>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        {/* Title */}
-        <div className="max-w-md">
-          <label htmlFor="Title" className="inline-block text-primary mb-1">
-            Title
-          </label>
-          <input
-            type="text"
-            {...register("title")}
-            defaultValue={event?.title}
-            id="Title"
-            autoComplete="off"
-            className="w-full relative m-0 inline-block min-w-[150px] flex-auto rounded border border-solid border-gray-300 bg-transparent bg-clip-padding px-3 py-1.5 text-base font-normal text-gray-700 transition duration-300 ease-in-out focus:border-primary-600 focus:text-gray-700 focus:shadow-te-primary focus:outline-none"
-            placeholder="Event Title..."
-          />
-          <ErrorMessage>{errors.title?.message}</ErrorMessage>
-        </div>
+    <div className="card overflow-hidden">
+      <div className="border-b border-ink/5 bg-gradient-to-br from-brand-50 to-white px-6 py-8 md:px-10">
+        <span className="eyebrow">Admin · Events</span>
+        <h1 className="heading-md mt-3">
+          {isEditSession ? "Update Event" : "Add an Event"}
+        </h1>
+        <p className="mt-2 text-ink-soft">
+          {isEditSession
+            ? "Edit the details below. Leave the media fields empty to keep the current files."
+            : "Fill in the details below to publish a new event."}
+        </p>
+      </div>
 
-        {/* Cover Image */}
-        <div className="max-w-sm mt-5">
-          <label
-            htmlFor="CoverImage"
-            className="inline-block text-primary mb-1"
-          >
-            Cover Image / Video{" "}
-            <span className="text-elvann_primary_color text-sm">
-              (50mb or less for videos)
-            </span>
-          </label>
-          <input
-            type="file"
-            id="CoverImage"
-            name="cover_image"
-            accept="image/*,video/*"
-            onChange={handleCoverImageChange}
-            className="w-full relative m-0 inline-block min-w-[150px] flex-auto rounded border border-solid border-gray-300 bg-transparent bg-clip-padding px-3 py-1.5 text-base font-normal text-gray-700 transition duration-300 ease-in-out focus:border-primary-600 focus:text-gray-700 focus:shadow-te-primary focus:outline-none"
-          />
-        </div>
-        <ErrorMessage>{errors.cover_image?.message}</ErrorMessage>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-10 px-6 py-8 md:px-10">
+        {/* Details */}
+        <fieldset className="space-y-5">
+          <legend className="text-sm font-semibold uppercase tracking-[0.15em] text-ink-muted">
+            Details
+          </legend>
 
-        {/* Images */}
-        <div className="max-w-sm mt-5">
-          <label htmlFor="Images" className="inline-block text-primary mb-1">
-            Images{" "}
-            <span className="text-elvann_primary_color text-sm">
-              (Optional)
-            </span>
-          </label>
-          <input
-            type="file"
-            id="Images"
-            name="images"
-            accept="image/*"
-            onChange={handleImagesChange}
-            multiple
-            className="w-full relative m-0 inline-block min-w-[150px] flex-auto rounded border border-solid border-gray-300 bg-transparent bg-clip-padding px-3 py-1.5 text-base font-normal text-gray-700 transition duration-300 ease-in-out focus:border-primary-600 focus:text-gray-700 focus:shadow-te-primary focus:outline-none"
-            placeholder="Two bed room house..."
-          />
-        </div>
-        {/* )} */}
-        <ErrorMessage>{errors.images?.message}</ErrorMessage>
+          <div>
+            <label htmlFor="Title" className="field-label">
+              Title
+            </label>
+            <input
+              type="text"
+              {...register("title")}
+              defaultValue={event?.title}
+              id="Title"
+              autoComplete="off"
+              className="field-input"
+              placeholder="Event title"
+            />
+            <ErrorMessage>{errors.title?.message}</ErrorMessage>
+          </div>
+        </fieldset>
+
+        {/* Media */}
+        <fieldset className="space-y-5">
+          <legend className="text-sm font-semibold uppercase tracking-[0.15em] text-ink-muted">
+            Media
+          </legend>
+
+          <div>
+            <label htmlFor="CoverImage" className="field-label">
+              Cover image / video{" "}
+              <span className="font-normal text-ink-muted">
+                (50mb or less for videos)
+              </span>
+            </label>
+            <input
+              type="file"
+              id="CoverImage"
+              name="cover_image"
+              accept="image/*,video/*"
+              onChange={handleCoverImageChange}
+              className="block w-full cursor-pointer rounded-xl border border-dashed border-ink/20 bg-sand-50 px-4 py-3 text-sm text-ink-soft transition file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:border-brand-300 hover:file:bg-brand-100 focus:outline-none focus:ring-4 focus:ring-brand-100"
+            />
+            <ErrorMessage>{errors.cover_image?.message}</ErrorMessage>
+          </div>
+
+          <div>
+            <label htmlFor="Images" className="field-label">
+              Gallery images{" "}
+              <span className="font-normal text-ink-muted">(optional)</span>
+            </label>
+            <input
+              type="file"
+              id="Images"
+              name="images"
+              accept="image/*"
+              onChange={handleImagesChange}
+              multiple
+              className="block w-full cursor-pointer rounded-xl border border-dashed border-ink/20 bg-sand-50 px-4 py-3 text-sm text-ink-soft transition file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:border-brand-300 hover:file:bg-brand-100 focus:outline-none focus:ring-4 focus:ring-brand-100"
+            />
+            <ErrorMessage>{errors.images?.message}</ErrorMessage>
+          </div>
+        </fieldset>
 
         {/* Description */}
-        <div className="max-w-3xl mt-5">
-          <label
-            htmlFor="Description"
-            className="inline-block text-primary mb-1"
-          >
+        <fieldset className="space-y-3">
+          <legend className="text-sm font-semibold uppercase tracking-[0.15em] text-ink-muted">
             Description
+          </legend>
+          <label htmlFor="Description" className="field-label">
+            Event write-up{" "}
+            <span className="font-normal text-ink-muted">(Markdown supported)</span>
           </label>
-          <div>
+          <div className="overflow-hidden rounded-xl [&_.CodeMirror]:border-0 [&_.CodeMirror]:text-base [&_.editor-statusbar]:border-t [&_.editor-statusbar]:border-ink/5 [&_.editor-toolbar]:rounded-none [&_.editor-toolbar]:border-0 [&_.editor-toolbar]:border-b [&_.editor-toolbar]:border-ink/10 [&_.editor-toolbar]:bg-sand-50 border border-ink/20 bg-white focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100">
             <Controller
               name="description"
               id="Description"
@@ -189,33 +203,27 @@ const EventForm = ({ event = {} }) => {
               defaultValue={event?.description}
               render={({ field }) => (
                 <SimpleMDE
-                  placeholder="Enter Description here...."
+                  placeholder="Enter description here..."
                   {...field}
                 />
               )}
             />
-            <ErrorMessage>{errors.description?.message}</ErrorMessage>
           </div>
-        </div>
+          <ErrorMessage>{errors.description?.message}</ErrorMessage>
+        </fieldset>
 
-        <div className="max-w-3xl flex items-center justify-between mt-5 gap-5">
-          <Link
-            to="/event"
-            className="inline-block rounded bg-primary-100 px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-primary-700 transition duration-150 ease-in-out hover:bg-primary-accent-100 focus:bg-primary-accent-100 focus:outline-none focus:ring-0 active:bg-primary-accent-200"
-            data-te-ripple-color="light"
-          >
+        <div className="flex flex-col-reverse gap-3 border-t border-ink/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <Link to="/event" className="btn-outline">
             Back
           </Link>
           <button
             type="submit"
             disabled={isCreatingEvent || isUpdatingEvent}
-            className="bg-pink-600 text-white px-4 py-2 rounded-md flex items-center justify-center gap-2"
-            data-te-ripple-init
-            data-te-ripple-color="light"
+            className="btn-primary"
           >
-            {isEditSession ? "Update Event" : "Add Event"}{" "}
+            {isEditSession ? "Update Event" : "Add Event"}
             {(isCreatingEvent || isUpdatingEvent) && (
-              <Spinner size="sm" color="primary-100" />
+              <Spinner size="sm" color="text-white" />
             )}
           </button>
         </div>
@@ -225,6 +233,7 @@ const EventForm = ({ event = {} }) => {
 };
 
 EventForm.propTypes = {
+  event: PropTypes.object,
   client: PropTypes.object,
 };
 

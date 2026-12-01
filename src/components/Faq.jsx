@@ -1,31 +1,47 @@
-import { FaArrowDown, FaArrowUp } from "react-icons/fa";
 import PropTypes from "prop-types";
+import { HiChevronDown } from "react-icons/hi";
 
 const Faq = ({ id, title, show, message, showFaq }) => {
-  return (
-    <div className="w-full">
-      {/* Top Side */}
-      <div
-        className={
-          show
-            ? "bg-pink-500 text-white w-full cursor-pointer flex items-center justify-between px-5 py-4 border-gray-200 border-2 rounded-sm duration-500"
-            : "w-full cursor-pointer flex items-center justify-between px-5 py-4 border-gray-200 border-2 rounded-sm"
-        }
-        onClick={() => showFaq(id)}
-      >
-        <h1>{title}</h1>
-        {show ? <FaArrowUp /> : <FaArrowDown />}
-      </div>
+  const panelId = `faq-panel-${id}`;
 
-      {/* Bottom Side */}
-      <div
-        className={
-          show
-            ? "block w-full h-fit visible opacity-100 px-5 py-5 border-gray-200 border-x-2 border-b-2 rounded-sm transform translate-y-0 duration-500 text-gray-500 overflow-hidden"
-            : "w-full h-0 invisible opacity-0 px-5 border-gray-200 border-x-2 border-b-2 transform -translate-y-20 duration-100 text-gray-500 rounded-sm"
-        }
+  return (
+    <div
+      className={`rounded-2xl border transition-colors ${
+        show ? "border-brand-200 bg-brand-50/60" : "border-ink/10 bg-white"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => showFaq(id)}
+        aria-expanded={!!show}
+        aria-controls={panelId}
+        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left md:px-6 md:py-5"
       >
-        <h1>{message}</h1>
+        <span
+          className={`font-semibold ${show ? "text-brand-800" : "text-ink"}`}
+        >
+          {title}
+        </span>
+        <span
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition duration-300 ${
+            show ? "rotate-180 bg-brand-600 text-white" : "bg-sand-100 text-ink"
+          }`}
+        >
+          <HiChevronDown size={18} />
+        </span>
+      </button>
+
+      <div
+        id={panelId}
+        className={`grid transition-all duration-300 ease-out ${
+          show ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="px-5 pb-5 leading-relaxed text-ink-soft md:px-6 md:pb-6">
+            {message}
+          </p>
+        </div>
       </div>
     </div>
   );

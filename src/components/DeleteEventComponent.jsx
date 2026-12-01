@@ -1,6 +1,7 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
-import { useDeleteEvent } from "../hooks/event-hook";
 import { FaTrash } from "react-icons/fa";
+import { useDeleteEvent } from "../hooks/event-hook";
 import Spinner from "./Spinner";
 
 const DeleteEventComponent = ({ slug }) => {
@@ -14,37 +15,44 @@ const DeleteEventComponent = ({ slug }) => {
       },
     });
   };
+
   return (
     <div>
       <button
         disabled={isDeletingEvent}
         onClick={() => setShow(true)}
-        className="w-[80px] bg-red-600 text-white flex items-center gap-1 px-2 py-1 rounded-md"
+        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-60"
       >
-        <FaTrash /> Delete
+        <FaTrash className="text-xs" /> Delete
       </button>
 
       {show && (
-        <div className="absolute w-full h-[90px] p-2 -top-12 left-0 right-0 bottom-0 bg-red-100 shadow">
-          <div>
-            <p className="text-center mb-2">Are you sure you want to delete?</p>
+        <div
+          role="alertdialog"
+          aria-label="Confirm delete"
+          className="absolute inset-0 z-10 flex items-center justify-center bg-ink/60 p-6 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-xs rounded-2xl bg-white p-5 text-center shadow-lift">
+            <p className="font-medium text-ink">
+              Are you sure you want to delete?
+            </p>
 
-            <div className="flex items-center justify-center gap-5">
+            <div className="mt-4 flex items-center justify-center gap-3">
               <button
                 disabled={isDeletingEvent}
                 onClick={() => setShow(false)}
-                className="w-[80px] bg-gray-500 text-white flex items-center gap-1 px-2 py-1 rounded-md"
+                className="btn-outline px-4 py-2 text-sm"
               >
-                X Cancel
+                Cancel
               </button>
 
               <button
                 disabled={isDeletingEvent}
                 onClick={() => onDelete(slug)}
-                className="w-[80px] bg-red-600 text-white flex items-center gap-1 px-2 py-1 rounded-md"
+                className="btn px-4 py-2 text-sm bg-red-600 text-white hover:bg-red-700"
               >
-                <FaTrash /> Yes{" "}
-                {isDeletingEvent && <Spinner size="sm" color="primary-100" />}
+                <FaTrash className="text-xs" /> Yes
+                {isDeletingEvent && <Spinner size="sm" color="text-white" />}
               </button>
             </div>
           </div>
@@ -52,6 +60,10 @@ const DeleteEventComponent = ({ slug }) => {
       )}
     </div>
   );
+};
+
+DeleteEventComponent.propTypes = {
+  slug: PropTypes.string,
 };
 
 export default DeleteEventComponent;

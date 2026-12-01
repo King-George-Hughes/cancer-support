@@ -1,31 +1,37 @@
-import { motion } from "framer-motion";
-import { fadeIn } from "../utils/motion";
 import PropTypes from "prop-types";
+import { HiArrowRight } from "react-icons/hi";
 import { Link } from "react-router-dom";
+import Reveal from "./Reveal";
 
-const Card_5 = ({ id, title, image, index }) => {
+/** Gallery album card. */
+const Card_5 = ({ id, title, image, index = 0 }) => {
   return (
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.3, 0.5)}
-      className="card_2 w-full rounded-xl shadow-lg basis-1/3 flex-1 pb-2 group md:max-w-[420px] cursor-pointer"
-    >
-      <div className="w-full h-[350px] relative overflow-hidden">
-        <Link to={`/gallery/${id}/${title}`}>
+    <Reveal delay={(index % 3) * 0.08} className="h-full">
+      <Link
+        to={`/gallery/${id}/${title}`}
+        className="card card-hover group block h-full overflow-hidden"
+      >
+        <div className="aspect-[4/3] overflow-hidden bg-sand-100">
           <img
             src={image}
             alt={title}
-            className="absolute left-0 right-0 bottom-0 w-full h-full rounded-t-lg group-hover:transform group-hover:rotate-6 group-hover:scale-125 duration-500 object-cover"
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
-        </Link>
-      </div>
-      <div className="p-4">
-        <h2 className="text-lg text-center max-w-sm py-2">{title}</h2>
-      </div>
-    </motion.div>
+        </div>
+        <div className="flex items-center justify-between gap-4 p-6">
+          <h3 className="font-display text-lg font-semibold leading-snug">
+            {title}
+          </h3>
+          <HiArrowRight className="shrink-0 text-brand-700 transition group-hover:translate-x-1" />
+        </div>
+      </Link>
+    </Reveal>
   );
 };
 
 Card_5.propTypes = {
+  id: PropTypes.number,
   image: PropTypes.string.isRequired,
   title: PropTypes.string,
   position: PropTypes.string,
